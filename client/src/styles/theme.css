@@ -45,19 +45,6 @@
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
-[data-theme='breeze'] {
-  --bg: #edf6fc;
-  --surface: #ffffff;
-  --surface-tint: #dceefc;
-  --surface-hover: #e5f3fd;
-  --border: #c4e0f5;
-  --primary: #1f7fc4;
-  --primary-dark: #14639e;
-  --primary-soft: #bfe2fb;
-  --bubble-out: #bfe2fb;
-  --bubble-out-border: #9fd0f6;
-}
-
 *,
 *::before,
 *::after {
@@ -831,7 +818,7 @@ select:focus {
 
 .swatch-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
 }
 

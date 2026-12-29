@@ -38,7 +38,7 @@ export function App() {
   useEffect(() => {
     applyIconPreset(cachedPreset);
     const savedTheme = localStorage.getItem('sky_theme');
-    const validTheme = savedTheme === 'dark' || savedTheme === 'breeze' ? savedTheme : 'clear';
+    const validTheme = savedTheme === 'dark' ? 'dark' : 'clear';
     document.documentElement.setAttribute('data-theme', validTheme);
     void hasVault().then((exists) => {
       setBoot(exists ? 'locked' : 'setup');
@@ -52,7 +52,7 @@ export function App() {
       st.settings.iconPreset = urlPreset;
       void sess.saveState();
     }
-    if ((st.settings.themeShade as string) === 'mist') {
+    if ((st.settings.themeShade as string) !== 'clear' && (st.settings.themeShade as string) !== 'dark') {
       st.settings.themeShade = 'clear';
       void sess.saveState();
     }
