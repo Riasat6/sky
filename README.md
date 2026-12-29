@@ -41,3 +41,15 @@ PWAs, Service Workers, Web Crypto, Microphone recording, and Web Push **require 
 - **Browser tab / desktop window:** Change anytime inside *Settings → App Icon & Disguise*.
 - **Phone home screen (Android / iPhone):** Because mobile operating systems freeze a PWA's home-screen icon after install, pick your preset in *Settings → App Icon & Disguise*, open its install link (e.g., `/?icon=notes` or `/?icon=calculator`), remove the old shortcut, and tap **Add to Home Screen**.
 - **iOS Web Push note:** Requires iOS 16.4+ and adding the app to the Home Screen first.
+
+## Android APK (Real Icon Swapping & Screen Privacy)
+A lightweight native Android wrapper lives in `android/` (under 1 MB, zero heavy frameworks):
+- **Real launcher icon swapping** (`Sky`, `Notes`, `Calc`, `Weather`, `Calendar`, `Home`) via Android `activity-alias` whenever you change the icon in *Settings → App Icon & Disguise*.
+- **Screenshot & recents blocking** (`FLAG_SECURE`).
+- **Reusable across servers:** Enter your Railway/HTTPS server URL on first launch (change anytime from *Settings → Local Storage → Change server URL*).
+
+GitHub Actions (`.github/workflows/build-apk.yml`) automatically builds the APK in the cloud when `android/` or the workflow changes:
+1. Open your GitHub repo → **Actions** tab → click **Build Sky Android APK**.
+2. Open the latest green run → download **Sky-Android-APK** under **Artifacts**.
+3. Unzip and install `app-release.apk` on your Android phone (allow "Install unknown apps" for your browser/files app).
+

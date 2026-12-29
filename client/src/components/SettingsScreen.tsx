@@ -383,6 +383,16 @@ export function SettingsScreen({ session, sync, onBack, onLock, onWipe, onChange
               Reset device
             </button>
           </div>
+          {Boolean((window as unknown as { SkyNative?: { isNativeApp?: () => boolean } }).SkyNative?.isNativeApp?.()) && (
+            <button
+              class="btn btn-soft"
+              onClick={() => {
+                (window as unknown as { SkyNative?: { resetServerUrl?: () => void } }).SkyNative?.resetServerUrl?.();
+              }}
+            >
+              Change server URL
+            </button>
+          )}
         </div>
       </div>
     </div>

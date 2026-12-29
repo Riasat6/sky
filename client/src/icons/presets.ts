@@ -41,4 +41,12 @@ export function applyIconPreset(preset: IconPresetId): void {
     document.head.appendChild(themeMeta);
   }
   themeMeta.content = meta.themeColor;
+
+  // When running inside the Sky Android APK, swap the real launcher icon & label
+  try {
+    const bridge = (window as unknown as { SkyNative?: { setIcon?: (id: string) => void } }).SkyNative;
+    bridge?.setIcon?.(preset);
+  } catch {
+    // ignore outside native wrapper
+  }
 }
