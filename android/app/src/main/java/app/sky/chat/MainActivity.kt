@@ -58,12 +58,9 @@ class MainActivity : Activity() {
 
         prefs = getSharedPreferences("sky_prefs", MODE_PRIVATE)
 
-        val savedUrl = prefs.getString("server_url", null)
-        if (savedUrl.isNullOrBlank()) {
-            showServerSetup(null)
-        } else {
-            showWebApp(savedUrl)
-        }
+        val savedUrl = prefs.getString("server_url", null)?.takeIf { it.isNotBlank() }
+            ?: DEFAULT_SERVER_URL
+        showWebApp(savedUrl)
     }
 
     private fun dp(value: Int): Int =
@@ -119,7 +116,7 @@ class MainActivity : Activity() {
 
         val input = EditText(this).apply {
             hint = "https://your-app.up.railway.app"
-            setText(prefs.getString("server_url", "") ?: "")
+            setText(prefs.getString("server_url", null)?.takeIf { it.isNotBlank() } ?: DEFAULT_SERVER_URL)
             setTextColor(Color.parseColor("#123047"))
             setHintTextColor(Color.parseColor("#8CA6BA"))
             setSingleLine(true)
@@ -354,6 +351,7 @@ class MainActivity : Activity() {
     }
 
     companion object {
+        private const val DEFAULT_SERVER_URL = "https://sky-app-production-9017cea1.up.railway.app"
         private const val REQ_AUDIO = 1001
         private const val REQ_FILE = 1002
     }
