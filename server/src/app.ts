@@ -111,7 +111,7 @@ function serveStaticFile(res: ServerResponse, clientDistDir: string, pathname: s
   const safePath = pathname === '/' ? '/index.html' : pathname;
   const resolved = path.resolve(clientDistDir, `.${safePath}`);
   const root = path.resolve(clientDistDir);
-  if (!resolved.startsWith(root)) {
+  if (resolved !== root && !resolved.startsWith(root + path.sep)) {
     sendJson(res, 403, { error: 'Forbidden' });
     return;
   }

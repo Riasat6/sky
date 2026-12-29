@@ -499,6 +499,9 @@ export class SkySyncClient {
       durationSec: input.durationSec,
     };
 
+    // Cache locally encrypted so sender can re-view after locking/reloading
+    await this.session.putMediaBlob(uploaded.mediaId, input.bytes);
+
     const id = makeId('m');
     const createdAt = Date.now();
     const msg: ChatMessage = {
@@ -527,6 +530,13 @@ export class SkySyncClient {
   }
 
   async downloadAndDecryptMedia(media: MediaAttachmentMeta): Promise<Blob> {
+    const cached = await this.session.getMediaBlob(media.mediaId);
+    if (cached) {
+      return new Blob(
+        [cached.buffer.slice(cached.byteOffset, cached.byteOffset + cached.byteLength) as ArrayBuffer],
+        { type: media.mime }
+      );
+    }
     const creds = this.getCreds();
     const encrypted = await apiDownloadMedia(creds, media.mediaId);
     const plain = await decryptMediaBytes(
@@ -535,6 +545,7 @@ export class SkySyncClient {
       media.ivB64,
       media.sha256B64
     );
+    await this.session.putMediaBlob(media.mediaId, plain);
     await apiAckMedia(creds, media.mediaId);
     return new Blob([plain.buffer.slice(plain.byteOffset, plain.byteOffset + plain.byteLength) as ArrayBuffer], {
       type: media.mime,

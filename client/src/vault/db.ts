@@ -1,10 +1,11 @@
 const DB_NAME = 'sky_vault_v1';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export const STORES = {
   META: 'meta',
   STATE: 'state',
   MESSAGES: 'messages',
+  MEDIA: 'media',
 } as const;
 
 let cachedDb: Promise<IDBDatabase> | null = null;
@@ -28,6 +29,9 @@ export function openVaultDb(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(STORES.MESSAGES)) {
         const msgStore = db.createObjectStore(STORES.MESSAGES, { keyPath: 'id' });
         msgStore.createIndex('conversationId', 'conversationId', { unique: false });
+      }
+      if (!db.objectStoreNames.contains(STORES.MEDIA)) {
+        db.createObjectStore(STORES.MEDIA, { keyPath: 'mediaId' });
       }
     };
     req.onsuccess = () => resolve(req.result);

@@ -37,6 +37,8 @@ export function App() {
 
   useEffect(() => {
     applyIconPreset(cachedPreset);
+    const savedTheme = localStorage.getItem('sky_theme');
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
     void hasVault().then((exists) => {
       setBoot(exists ? 'locked' : 'setup');
     });
@@ -53,6 +55,7 @@ export function App() {
     setCachedDisguise(st.settings.disguiseMode);
     localStorage.setItem('sky_preset', chosenPreset);
     localStorage.setItem('sky_disguise', st.settings.disguiseMode);
+    localStorage.setItem('sky_theme', st.settings.themeShade);
     document.documentElement.setAttribute('data-theme', st.settings.themeShade);
     applyIconPreset(chosenPreset);
 
@@ -93,6 +96,7 @@ export function App() {
     await idbDeleteDatabase();
     localStorage.removeItem('sky_preset');
     localStorage.removeItem('sky_disguise');
+    localStorage.removeItem('sky_theme');
     setCachedDisguise('none');
     setBoot('setup');
   };

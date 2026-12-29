@@ -10,8 +10,10 @@ import type {
 import {
   b64ToBytes,
   bytesToB64,
+  decryptBytes,
   decryptJson,
   deriveKeyFromPassphrase,
+  encryptBytes,
   encryptJson,
   type DeviceKeyBundle,
 } from '../crypto/e2ee';
@@ -128,6 +130,8 @@ export interface VaultSession {
   saveState(): Promise<void>;
   putMessage(msg: ChatMessage): Promise<void>;
   updateMessage(id: string, patch: Partial<ChatMessage>): Promise<ChatMessage | null>;
+  putMediaBlob(mediaId: string, plainBytes: Uint8Array): Promise<void>;
+  getMediaBlob(mediaId: string): Promise<Uint8Array | null>;
   clearMessages(conversationId?: string): Promise<void>;
   changePin(newPin: string): Promise<void>;
   wipeAll(): Promise<void>;
@@ -206,11 +210,23 @@ function makeSession(
       await idbPut(STORES.MESSAGES, row);
       return updated;
     },
+    async putMediaBlob(mediaId, plainBytes) {
+      const { key } = requireOpen();
+      const enc = await encryptBytes(key, plainBytes);
+      await idbPut(STORES.MEDIA, { mediaId, ctB64: enc.ciphertextB64, ivB64: enc.ivB64 });
+    },
+    async getMediaBlob(mediaId) {
+      const { key } = requireOpen();
+      const row = await idbGet<{ mediaId: string; ctB64: string; ivB64: string }>(STORES.MEDIA, mediaId);
+      if (!row) return null;
+      return decryptBytes(key, row.ctB64, row.ivB64);
+    },
     async clearMessages(conversationId) {
       const { msgs } = requireOpen();
       if (!conversationId) {
         msgs.clear();
         await idbClear(STORES.MESSAGES);
+        await idbClear(STORES.MEDIA);
         return;
       }
       const keep: ChatMessage[] = [];
@@ -248,6 +264,12 @@ function makeSession(
           ctB64: encMsg.ciphertextB64,
           ivB64: encMsg.ivB64,
         } satisfies EncryptedRow);
+      }
+      const oldMedia = await idbGetAll<{ mediaId: string; ctB64: string; ivB64: string }>(STORES.MEDIA);
+      for (const row of oldMedia) {
+        const plain = await decryptBytes(activeKey!, row.ctB64, row.ivB64);
+        const reenc = await encryptBytes(nextKey, plain);
+        await idbPut(STORES.MEDIA, { mediaId: row.mediaId, ctB64: reenc.ciphertextB64, ivB64: reenc.ivB64 });
       }
       activeKey = nextKey;
     },

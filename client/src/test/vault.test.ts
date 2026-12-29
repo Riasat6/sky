@@ -77,4 +77,21 @@ describe('Encrypted IndexedDB Vault', () => {
     expect(() => session.getState()).toThrow();
     expect(() => session.getMessages()).toThrow();
   });
+
+  it('vault_caches_media_encrypted_and_survives_pin_change', async () => {
+    const state = await makeInitialState();
+    const session = await createVault('1234', { state, messages: [] });
+    const bytes = new Uint8Array([10, 20, 30, 40, 50]);
+    await session.putMediaBlob('m_test_1', bytes);
+    const raw = await idbGetAll<{ ctB64: string }>(STORES.MEDIA);
+    expect(raw).toHaveLength(1);
+    expect(raw[0].ctB64).toBeTruthy();
+
+    await session.changePin('5678');
+    session.lock();
+
+    const reopened = await unlockVault('5678');
+    const restored = await reopened.getMediaBlob('m_test_1');
+    expect(Array.from(restored ?? [])).toEqual([10, 20, 30, 40, 50]);
+  });
 });

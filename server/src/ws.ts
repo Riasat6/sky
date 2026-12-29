@@ -142,7 +142,7 @@ export function attachWebSocketHub(
       }
 
       const envId = item.id && /^[\w-]{6,64}$/.test(item.id) ? item.id : randomId('e');
-      insertStmt.run(
+      const ins = insertStmt.run(
         envId,
         item.conversationId,
         conn.userId,
@@ -153,6 +153,10 @@ export function attachWebSocketHub(
         item.ivB64,
         now
       );
+      if (ins.changes === 0) {
+        rejectedDeviceIds.push(item.recipientDeviceId);
+        continue;
+      }
 
       const env: EncryptedEnvelope = {
         id: envId,

@@ -53,6 +53,7 @@ export function SettingsScreen({ session, sync, onBack, onLock, onWipe, onChange
     state.settings = { ...state.settings, [key]: val };
     if (key === 'themeShade') {
       document.documentElement.setAttribute('data-theme', val as ThemeShadeId);
+      localStorage.setItem('sky_theme', val as ThemeShadeId);
     }
     if (key === 'iconPreset') {
       applyIconPreset(val as IconPresetId);
