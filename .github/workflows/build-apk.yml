@@ -8,6 +8,9 @@ on:
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -31,11 +34,24 @@ jobs:
           gradle-version: '8.10.2'
 
       - name: Build Sky APK
-        run: gradle assembleRelease --no-daemon
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/Sky.apk
 
       - name: Upload Sky APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Sky-Android-APK
-          path: android/app/build/outputs/apk/release/app-release.apk
+          path: android/app/build/outputs/apk/release/Sky.apk
           retention-days: 30
+
+      - name: Publish direct Sky.apk release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Sky Android APK (Latest)
+          body: |
+            Direct install APK for **Sky** (pre-connected to `https://sky-app-production-9017cea1.up.railway.app`).
+            Download **Sky.apk** below and tap it on your Android phone to install.
+          files: android/app/build/outputs/apk/release/Sky.apk
+          make_latest: 'true'

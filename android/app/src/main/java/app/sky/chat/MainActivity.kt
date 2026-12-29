@@ -84,6 +84,7 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            fitsSystemWindows = true
             setBackgroundColor(Color.parseColor("#F4FAFF"))
             setPadding(dp(24), dp(24), dp(24), dp(24))
         }
@@ -172,6 +173,7 @@ class MainActivity : Activity() {
     @SuppressLint("SetJavaScriptEnabled")
     private fun showWebApp(baseUrl: String) {
         val wv = WebView(this).apply {
+            fitsSystemWindows = true
             setBackgroundColor(Color.parseColor("#F4FAFF"))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
