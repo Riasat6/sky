@@ -161,7 +161,7 @@ export function SettingsScreen({ session, sync, onBack, onLock, onWipe, onChange
         )}
 
         <div class="settings-group">
-          <div class="settings-title">Light Sky Theme</div>
+          <div class="settings-title">Theme</div>
           <div class="swatch-row">
             {THEME_SHADES.map((sh) => (
               <button

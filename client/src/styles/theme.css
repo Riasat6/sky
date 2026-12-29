@@ -13,22 +13,36 @@
   --danger: #c94452;
   --danger-soft: #fdecef;
   --ok: #269469;
+  --ok-soft: #eaf8f2;
   --bubble-out: #cbebff;
+  --bubble-out-border: #b7def9;
   --bubble-in: #ffffff;
+  --overlay-soft: rgba(255, 255, 255, 0.58);
   --shadow: 0 1px 2px rgba(18, 48, 71, 0.06);
   --radius: 16px;
 }
 
-[data-theme='mist'] {
-  --bg: #f7fbff;
-  --surface: #ffffff;
-  --surface-tint: #ecf5fc;
-  --surface-hover: #f2f9fe;
-  --border: #dbeaf6;
-  --primary: #5aafe6;
-  --primary-dark: #388ec9;
-  --primary-soft: #daf0ff;
-  --bubble-out: #daf0ff;
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0c1722;
+  --surface: #132230;
+  --surface-tint: #1b2f42;
+  --surface-hover: #172a3b;
+  --border: #253d54;
+  --primary: #3fa6eb;
+  --primary-dark: #7bc4f5;
+  --primary-soft: #1b4263;
+  --text: #eaf3fb;
+  --muted: #93abc0;
+  --danger: #f07683;
+  --danger-soft: #3a1f28;
+  --ok: #4bd19c;
+  --ok-soft: #15332a;
+  --bubble-out: #1a4769;
+  --bubble-out-border: #28618c;
+  --bubble-in: #152636;
+  --overlay-soft: rgba(12, 23, 34, 0.48);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 [data-theme='breeze'] {
@@ -41,6 +55,7 @@
   --primary-dark: #14639e;
   --primary-soft: #bfe2fb;
   --bubble-out: #bfe2fb;
+  --bubble-out-border: #9fd0f6;
 }
 
 *,
@@ -354,7 +369,7 @@ select:focus {
 .ok-text {
   color: var(--ok);
   font-size: 13px;
-  background: #eaf8f2;
+  background: var(--ok-soft);
   padding: 8px 10px;
   border-radius: 10px;
 }
@@ -502,7 +517,7 @@ select:focus {
 
 .msg-wrap.out .bubble {
   background: var(--bubble-out);
-  border-color: #b7def9;
+  border-color: var(--bubble-out-border);
   border-bottom-right-radius: 5px;
 }
 
@@ -515,7 +530,7 @@ select:focus {
   font-size: 12px;
   color: var(--muted);
   border-left: 3px solid var(--primary);
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--overlay-soft);
   padding: 3px 7px;
   border-radius: 6px;
   margin-bottom: 5px;
@@ -583,7 +598,7 @@ select:focus {
   gap: 8px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--overlay-soft);
   border: 1px dashed var(--primary);
   font-size: 13px;
   color: var(--primary-dark);

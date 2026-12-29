@@ -75,7 +75,7 @@ export const ICON_PRESET_IDS: IconPresetId[] = [
   'dot',
 ];
 
-export type ThemeShadeId = 'clear' | 'mist' | 'breeze';
+export type ThemeShadeId = 'clear' | 'dark' | 'breeze';
 
 export interface ThemeShadeMeta {
   id: ThemeShadeId;
@@ -85,7 +85,7 @@ export interface ThemeShadeMeta {
 
 export const THEME_SHADES: ThemeShadeMeta[] = [
   { id: 'clear', label: 'Clear Sky', swatch: '#2F9CE4' },
-  { id: 'mist', label: 'Morning Mist', swatch: '#5AAFE6' },
+  { id: 'dark', label: 'Dark Mode', swatch: '#132230' },
   { id: 'breeze', label: 'Deep Breeze', swatch: '#1F7FC4' },
 ];
 
